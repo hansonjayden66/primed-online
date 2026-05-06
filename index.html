@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PRIMED Online — 実在の学校のカリキュラムと専任教師のフィードバックで、毎週の「できた！」が自信に。無料の15分レベルチェックから。"
+    />
+    <title>PRIMED Online — 保護者に選ばれる、構造化オンライン英語</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,700;1,8..60,500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+              display: ['"Source Serif 4"', '"Noto Sans JP"', 'serif'],
+            },
+            colors: {
+              primed: {
+                emerald: '#10b981',
+                mint: '#ecfdf5',
+                orange: '#f59e0b',
+                navy: '#0f172a',
+                ink: '#1e293b',
+                paper: '#fafaf9',
+              },
+            },
+            boxShadow: {
+              soft: '0 22px 70px rgba(15, 23, 42, 0.08)',
+              lift: '0 12px 40px rgba(15, 23, 42, 0.06)',
+            },
+            keyframes: {
+              'fade-up': {
+                '0%': { opacity: '0', transform: 'translateY(12px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'pulse-soft': {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.65' },
+              },
+              shimmer: {
+                '0%': { transform: 'translateX(-120%)' },
+                '100%': { transform: 'translateX(120%)' },
+              },
+              'streak-pop': {
+                '0%': { transform: 'scale(1)' },
+                '45%': { transform: 'scale(1.12)' },
+                '100%': { transform: 'scale(1)' },
+              },
+              'ring-spin': {
+                '0%': { strokeDashoffset: '88' },
+                '100%': { strokeDashoffset: '22' },
+              },
+            },
+            animation: {
+              'fade-up': 'fade-up 0.7s ease-out both',
+              'pulse-soft': 'pulse-soft 2.2s ease-in-out infinite',
+              shimmer: 'shimmer 2.4s ease-in-out infinite',
+              'streak-pop': 'streak-pop 0.55s ease-out both',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-feature-settings: 'palt' 1;
+      }
+      .grain {
+        background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        background-size: 16px 16px;
+      }
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      [data-reveal-delay='1'] {
+        transition-delay: 0.08s;
+      }
+      [data-reveal-delay='2'] {
+        transition-delay: 0.16s;
+      }
+      [data-reveal-delay='3'] {
+        transition-delay: 0.24s;
+      }
+      .prime-card {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease;
+      }
+      .prime-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 22px 70px rgba(15, 23, 42, 0.1);
+      }
+      .hero-cta {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          background-color 0.2s ease;
+      }
+      .hero-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 50px rgba(16, 185, 129, 0.28);
+      }
+      .hero-cta:active {
+        transform: translateY(0);
+      }
+      .lc-shell {
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .lc-shell.is-out {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .lc-shell.is-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .lc-option {
+        transition:
+          transform 0.22s ease,
+          border-color 0.22s ease,
+          background-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .lc-option.is-correct {
+        border-color: #10b981 !important;
+        background: rgba(236, 253, 245, 0.95) !important;
+        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+        transform: scale(1.02);
+      }
+      .lc-option.is-wrong {
+        border-color: #fda4af !important;
+        background: rgba(255, 241, 242, 0.9) !important;
+        transform: scale(0.99);
+      }
+      .lc-card-pulse-correct {
+        animation: lc-pulse-correct 0.55s ease-out both;
+      }
+      .lc-card-pulse-wrong {
+        animation: lc-pulse-wrong 0.5s ease-out both;
+      }
+      @keyframes lc-pulse-correct {
+        0% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+        }
+        100% {
+          box-shadow: 0 0 0 14px rgba(16, 185, 129, 0);
+        }
+      }
+      @keyframes lc-pulse-wrong {
+        0% {
+          box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.22);
+        }
+        100% {
+          box-shadow: 0 0 0 12px rgba(244, 63, 94, 0);
+        }
+      }
+      .wcp-opt.is-correct {
+        border-color: #10b981 !important;
+        background: rgba(236, 253, 245, 0.95) !important;
+        transform: scale(1.02);
+      }
+      .wcp-opt.is-wrong {
+        border-color: #fda4af !important;
+        background: rgba(255, 241, 242, 0.92) !important;
+      }
+      .progress-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .progress-shine::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+        transform: translateX(-120%);
+        animation: shimmer 2.4s ease-in-out infinite;
+      }
+      #nav-mobile-panel:not(.hidden) {
+        animation: fade-up 0.35s ease-out both;
+      }
+      .focus-ring:focus-visible {
+        outline: 2px solid #10b981;
+        outline-offset: 3px;
+      }
+      .wcp-bar {
+        transform-origin: bottom center;
+        transition: transform 0.12s ease, opacity 0.2s ease;
+      }
+      .wcp-bar.is-active {
+        animation: wcp-bounce 0.45s ease-in-out infinite alternate;
+      }
+      @keyframes wcp-bounce {
+        from {
+          transform: scaleY(0.35);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+      @keyframes celebrate-pop {
+        0% {
+          transform: scale(0.92);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.02);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .celebrate-pop {
+        animation: celebrate-pop 0.45s ease-out both;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-white"
+      >本文へスキップ</a
+    >
+
+    <canvas id="confetti-canvas" class="pointer-events-none fixed inset-x-0 top-16 z-40 h-[420px] w-full"></canvas>
+
+    <header
+      id="site-nav"
+      class="sticky top-0 z-50 border-b border-slate-100/90 bg-white/90 backdrop-blur-md transition-[box-shadow,background-color] duration-300"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:py-3">
+        <a href="#top" class="group flex min-w-0 items-center gap-2.5 sm:gap-3" data-scroll>
+          <span
+            class="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-base font-black text-white shadow-sm ring-1 ring-emerald-400/30 transition duration-300 group-hover:-translate-y-0.5 sm:h-10 sm:w-10 sm:text-lg"
+            aria-hidden="true"
+            >P</span
+          >
+          <span class="min-w-0 leading-tight">
+            <span class="block truncate text-sm font-bold tracking-tight text-slate-900">PRIMED Online</span>
+            <span class="hidden text-[11px] font-medium text-slate-500 sm:block">実在の校舎 × オンラインの学び</span>
+          </span>
+        </a>
+
+        <nav
+          class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-slate-100/80 bg-white/80 px-1 py-1 text-[13px] font-semibold text-slate-600 shadow-sm lg:flex"
+          aria-label="メイン"
+        >
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#features" data-scroll>PRIMEDの強み</a>
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#how" data-scroll>学びの流れ</a>
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#level-check" data-scroll>レベルチェック</a>
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#weekly-player" data-scroll>今週の学び</a>
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#voices" data-scroll>保護者の声</a>
+          <a class="rounded-full px-3 py-1.5 hover:bg-emerald-50 hover:text-emerald-800 focus-ring" href="#pricing" data-scroll>料金</a>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            id="nav-mobile-toggle"
+            class="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 lg:hidden"
+            aria-expanded="false"
+            aria-controls="nav-mobile-panel"
+            aria-label="メニューを開く"
+          >
+            <span class="sr-only">メニュー</span>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="focus-ring hidden rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 lg:inline"
+          >
+            ログイン
+          </button>
+          <button
+            type="button"
+            class="js-open-levelcheck hero-cta focus-ring inline-flex items-center justify-center rounded-2xl bg-emerald-600 px-3 py-2 text-[11px] font-bold text-white shadow-md ring-1 ring-emerald-500/30 sm:px-4 sm:text-sm"
+          >
+            無料でレベル診断
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="nav-mobile-panel"
+        class="hidden border-t border-slate-100 bg-white px-4 py-4 shadow-inner lg:hidden"
+        role="dialog"
+        aria-label="モバイルメニュー"
+      >
+        <div class="mx-auto grid max-w-6xl gap-1 text-sm font-semibold text-slate-800 sm:px-6">
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#features" data-scroll>PRIMEDの強み</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#how" data-scroll>学びの流れ</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#level-check" data-scroll>15分レベルチェック</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#weekly-player" data-scroll>今週のニュースレター</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#voices" data-scroll>保護者の声</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#families" data-scroll>保護者の方へ</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#business" data-scroll>法人・園／塾</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 focus-ring" href="#pricing" data-scroll>料金プラン</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="top" class="relative isolate min-h-[min(88vh,920px)] overflow-hidden bg-slate-950">
+        <div class="pointer-events-none absolute inset-0 grain opacity-40"></div>
+        <div class="absolute inset-0">
+          <img
+            src="assets/hero-family-main.png"
+            width="1600"
+            height="1000"
+            alt="リビングでタブレットの学習画面を囲む家族。保護者がそっと見守る温かい光のシーン"
+            class="h-full w-full object-cover object-[center_22%] sm:object-center"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-900/35 sm:bg-gradient-to-r sm:from-slate-950/92 sm:via-slate-950/55 sm:to-slate-900/15"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl sm:right-0"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <div class="relative mx-auto flex min-h-[min(88vh,920px)] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:justify-center lg:pb-24 lg:pt-24">
+          <div class="max-w-2xl" data-reveal>
+            <p
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-semibold tracking-wide text-emerald-100 shadow-sm backdrop-blur-md sm:text-xs"
+            >
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              無料15分 · オート採点 · スマホひとつで完結
+            </p>
+            <h1
+              class="font-display mt-5 text-[1.75rem] font-semibold leading-[1.2] tracking-tight text-white drop-shadow-sm sm:text-4xl sm:leading-[1.15] lg:text-[2.55rem]"
+            >
+              毎週の「できた！」が、<br class="hidden sm:block" />
+              わが子の<span class="text-emerald-300">自信</span>へ。
+            </h1>
+            <p class="mt-4 text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+              実在の学校のカリキュラムに沿った週次ニュースレターとクイズ。英検の道筋が見え、専任教師の丁寧なフィードバックで「次の一歩」がはっきりします。
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                class="js-open-levelcheck hero-cta focus-ring inline-flex w-full items-center justify-center rounded-2xl bg-emerald-500 px-6 py-4 text-sm font-bold text-white shadow-lg ring-1 ring-emerald-300/40 sm:w-auto"
+              >
+                15分でスタート地点がわかる · 無料レベルチェック
+              </button>
+              <a
+                href="#weekly-player"
+                data-scroll
+                class="hero-cta focus-ring inline-flex w-full items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-bold text-white shadow-md backdrop-blur-md sm:w-auto"
+              >
+                今週の学びを体験する
+              </a>
+            </div>
+            <dl
+              class="mt-10 grid max-w-xl grid-cols-1 gap-3 text-[12px] text-white/85 sm:grid-cols-3 sm:text-[13px]"
+              aria-label="PRIMEDの約束"
+            >
+              <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+                <dt class="font-bold text-white">目に見える進歩</dt>
+                <dd class="mt-1 leading-snug">ストリークと達成メーターで、積み上げが可視化されます。</dd>
+              </div>
+              <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+                <dt class="font-bold text-white">Eiken対策も安心</dt>
+                <dd class="mt-1 leading-snug">級目安タグで教材選びの迷いを減らします。</dd>
+              </div>
+              <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+                <dt class="font-bold text-white">伴走フィードバック</dt>
+                <dd class="mt-1 leading-snug">Plus以上で日記添削と短い音声返信がつきます。</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="mt-8 max-w-xl text-[11px] leading-relaxed text-white/55 sm:text-xs">
+            写真はブランドイメージです。画面の挙動は下の「今週のニュースレター」でそのままお試しください。
+          </p>
+        </div>
+      </section>
+
+      <!-- Social proof -->
+      <section class="border-y border-emerald-100/80 bg-gradient-to-r from-emerald-50/90 via-white to-orange-50/50" aria-label="社会的証明">
+        <div
+          class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left"
+        >
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center sm:justify-start">
+            <p class="text-sm font-bold text-emerald-950">
+              実在の校舎で培ったカリキュラムを、家庭でも同じ温度感で。
+            </p>
+            <span class="hidden h-4 w-px bg-emerald-200/80 sm:inline" aria-hidden="true"></span>
+            <p class="text-xs font-semibold text-emerald-900/90">
+              βでは<span class="mx-0.5 font-extrabold text-emerald-800">200家族以上</span>の伴走データを反映（想定表示・リリース時に更新）
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-slate-600 sm:justify-end">
+            <span class="rounded-full bg-white/80 px-3 py-1 ring-1 ring-emerald-100">SSL通信</span>
+            <span class="rounded-full bg-white/80 px-3 py-1 ring-1 ring-emerald-100">保護者可視化</span>
+            <span class="rounded-full bg-white/80 px-3 py-1 ring-1 ring-emerald-100">Stripe決済想定</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strengths -->
+      <section id="features" class="border-y border-slate-100 bg-primed-paper">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Why PRIMED</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              マーケットプレイスではなく、<span class="text-emerald-700">確かな積み上げ</span>を。
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              実在の学校のカリキュラムと専任教師のフィードバックが軸。毎週届くニュースレターとクイズで「目に見える確実な進歩」を、保護者の方にもそのまま見える形でお届けします。
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-6 lg:grid-cols-3">
+            <article
+              class="prime-card group rounded-3xl border border-slate-100/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+              data-reveal-delay="1"
+            >
+              <div
+                class="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
+                aria-hidden="true"
+              >
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14" />
+                  <path d="M8 17h8M8 13h8M8 9h5" />
+                </svg>
+              </div>
+              <div class="mt-4 text-xs font-bold tracking-wide text-emerald-800">カリキュラムの芯</div>
+              <h3 class="mt-2 text-xl font-bold text-slate-900">実在の学校の設計思想</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Baby〜Adultsまでの1〜6レベル構造で、迷子になりにくい。週次で配信される2〜5コンテンツは、耳・読む・使うのバランスを意識したMVP設計です。
+              </p>
+            </article>
+            <article
+              class="prime-card group rounded-3xl border border-slate-100/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+              data-reveal-delay="2"
+            >
+              <div
+                class="grid h-11 w-11 place-items-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100"
+                aria-hidden="true"
+              >
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 6v6l4 2" />
+                  <circle cx="12" cy="12" r="9" />
+                </svg>
+              </div>
+              <div class="mt-4 text-xs font-bold tracking-wide text-emerald-800">毎週のリズム</div>
+              <h3 class="mt-2 text-xl font-bold text-slate-900">ニュースレター＋音声＋クイズ</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                物語で心を動かし、クイズで定着。短時間でも「できた！」が積み上がるので、塾や部活と両立しやすい落ち着いたペース感です。
+              </p>
+            </article>
+            <article
+              class="prime-card group rounded-3xl border border-slate-100/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+              data-reveal-delay="3"
+            >
+              <div
+                class="grid h-11 w-11 place-items-center rounded-2xl bg-slate-900 text-white ring-1 ring-slate-700"
+                aria-hidden="true"
+              >
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 14a3 3 0 1 0-3-3" />
+                  <path d="M6 20v-1a6 6 0 0 1 12 0v1" />
+                </svg>
+              </div>
+              <div class="mt-4 text-xs font-bold tracking-wide text-emerald-800">伴走の質</div>
+              <h3 class="mt-2 text-xl font-bold text-slate-900">専任教師の丁寧なフィードバック</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                日記の添削と短い音声返信で、子どもの表現に寄り添います。保護者の方にも進捗が見えるので、家庭での声かけが具体的になります。
+              </p>
+            </article>
+          </div>
+
+          <div id="families" class="mt-12 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white p-8 shadow-sm sm:p-10">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">保護者の方へ</h3>
+                <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">
+                  「話せた気」ではなく、数字と習慣で安心を。Eiken対策もバッチリ見える化し、お子さまの自信をそっと支える日本語UIで、初めてのオンライン英語も怖くありません。
+                </p>
+              </div>
+              <button
+                type="button"
+                class="js-open-levelcheck hero-cta inline-flex items-center justify-center rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700"
+              >
+                まずは無料でレベル診断
+              </button>
+            </div>
+          </div>
+
+          <div id="business" class="mt-6 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">法人・園／塾の皆さま</h3>
+                <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">
+                  ライセンス導入やB2B拡張はロードマップに沿って段階的に。社員研修や放課後プログラムの補助教材として、まずは小さく試せる設計です（詳細は次フェーズでご相談）。
+                </p>
+              </div>
+              <a
+                href="#pricing"
+                data-scroll
+                class="prime-card inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-white"
+              >
+                料金イメージを見る
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how" class="bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Flow</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">PRIMEDの学び方（シンプル4ステップ）</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              週次の自己学習 → 提出 → 先生の返信。MVPの心臓部であるこのループを、家庭でもそのまま回せるように設計しています。
+            </p>
+          </div>
+
+          <ol class="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              class="pointer-events-none absolute left-4 right-4 top-10 hidden h-px bg-gradient-to-r from-emerald-100 via-emerald-200 to-emerald-100 lg:block"
+              aria-hidden="true"
+            ></div>
+            <li
+              class="prime-card relative rounded-3xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+            >
+              <div class="flex items-start gap-3">
+                <span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-xs font-black text-white shadow-md ring-1 ring-emerald-400/40"
+                  >1</span
+                >
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">15分レベルチェック</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    年齢別プールとイージーブロックで負担を抑え、PRIMEDレベルとAutoScore（0〜20）を推定します。
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li
+              class="prime-card relative rounded-3xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+            >
+              <div class="flex items-start gap-3">
+                <span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-xs font-black text-white shadow-md ring-1 ring-emerald-400/40"
+                  >2</span
+                >
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">週次ニュースレター</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    2〜5本のコンテンツを配信。音声で耳を慣らし、クイズで理解度を確認。Eikenタグで学習の地図が見えます。
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li
+              class="prime-card relative rounded-3xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+            >
+              <div class="flex items-start gap-3">
+                <span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-xs font-black text-white shadow-md ring-1 ring-emerald-400/40"
+                  >3</span
+                >
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">日記・スピーキング提出</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Plus以上で添削と短い音声返信。家庭学習の成果を、ちゃんと残せる導線です。
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li
+              class="prime-card relative rounded-3xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+            >
+              <div class="flex items-start gap-3">
+                <span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-xs font-black text-white shadow-md ring-1 ring-emerald-400/40"
+                  >4</span
+                >
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">先生が次の一歩を提示</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Live Club（¥9,800）で週次グループ、Premium（¥19,800）で月2〜4回の個別伴走も選べます。
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Voices -->
+      <section id="voices" class="border-y border-slate-100 bg-slate-50/60">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Voices</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">保護者の声</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              βで伺ったご感想をもとにしたイメージコピーです。続けやすさと、見える化の安心感にフォーカスしました。
+            </p>
+          </div>
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <figure
+              class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+            >
+              <blockquote class="text-sm leading-relaxed text-slate-700">
+                「宿題感がなく、<span class="font-semibold text-slate-900">自分から聞きたがる</span>のがうれしい。週末の振り返りが、家族の会話になって嬉しいです。」
+              </blockquote>
+              <figcaption class="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>小4ママ · 横浜</span>
+                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">習慣化</span>
+              </figcaption>
+            </figure>
+            <figure
+              class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+              data-reveal-delay="1"
+            >
+              <blockquote class="text-sm leading-relaxed text-slate-700">
+                「英検の単元がタグで見えるので、<span class="font-semibold text-slate-900">不安なく選べる</span>。伸びしろが数字でわかるのが、母として一番の安心です。」
+              </blockquote>
+              <figcaption class="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>中1パパ · 大阪</span>
+                <span class="rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-800">Eiken</span>
+              </figcaption>
+            </figure>
+            <figure
+              class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]"
+              data-reveal
+              data-reveal-delay="2"
+            >
+              <blockquote class="text-sm leading-relaxed text-slate-700">
+                「忙しい平日でも15分。クイズ後の一言フィードバックで、<span class="font-semibold text-slate-900">次に何をすればいいか</span>がはっきりしました。」
+              </blockquote>
+              <figcaption class="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>小6ママ · 名古屋</span>
+                <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">伴走</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level check -->
+      <section id="level-check" class="border-y border-emerald-100/80 bg-gradient-to-b from-emerald-50/40 via-white to-primed-paper">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="mx-auto max-w-3xl text-center" data-reveal>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Placement</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">15分オートレベルチェック</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              PRIMEDの「脳」になるスマート診断。年齢プールで出題を最適化し、最初のイージーブロックで難易度をピボット。お子さまを守る早期終了も備えています。結果の
+              <span class="font-semibold text-slate-800">AutoScore（0〜20）</span>は、そのまま下のダッシュボードに反映されます。
+            </p>
+          </div>
+
+          <div class="mx-auto mt-10 max-w-3xl rounded-[2rem] border border-slate-100 bg-white p-6 shadow-soft sm:p-10">
+            <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-6">
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold sm:text-xs" id="lc-step-bar" aria-label="診断ステップ">
+                <span
+                  id="lc-step-1"
+                  class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1 text-white shadow-sm ring-1 ring-emerald-400/40"
+                >
+                  <span class="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-[10px]">1</span>
+                  プロフィール
+                </span>
+                <span
+                  id="lc-step-2"
+                  class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-500"
+                >
+                  <span class="grid h-5 w-5 place-items-center rounded-full bg-white text-[10px] text-slate-400 ring-1 ring-slate-200">2</span>
+                  スマート20問
+                </span>
+                <span
+                  id="lc-step-3"
+                  class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-500"
+                >
+                  <span class="grid h-5 w-5 place-items-center rounded-full bg-white text-[10px] text-slate-400 ring-1 ring-slate-200">3</span>
+                  結果と次の一歩
+                </span>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900 ring-1 ring-emerald-100">無料</span>
+            </div>
+
+            <!-- Onboarding -->
+            <div id="lc-onboarding" class="lc-shell is-in">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">まずは、お子さまのプロフィール</h3>
+                  <p class="mt-1 text-sm text-slate-600">所要目安：約2分。内容はこの端末に保存され、ダッシュボードに反映されます。</p>
+                </div>
+              </div>
+
+              <form id="form-onboarding" class="mt-8 grid gap-5">
+                <div>
+                  <label class="text-sm font-semibold text-slate-800" for="ob-age">年齢グループ</label>
+                  <select
+                    id="ob-age"
+                    class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none ring-emerald-500/30 focus:ring-4"
+                    required
+                  >
+                    <option value="Kids" selected>Kids（小学生中心）</option>
+                    <option value="Teens">Teens（中高・受験）</option>
+                    <option value="Adults">Adults</option>
+                    <option value="Baby">Baby / Pre-K（やさしい問題中心）</option>
+                  </select>
+                  <p class="mt-2 text-xs text-slate-500">Phase A：この選択で出題プールが切り替わります。</p>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label class="text-sm font-semibold text-slate-800" for="ob-year">学年 / 段階</label>
+                    <input
+                      id="ob-year"
+                      class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none ring-emerald-500/30 focus:ring-4"
+                      placeholder="例：小4 / 中2 / 社会人2年目"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div>
+                    <label class="text-sm font-semibold text-slate-800" for="ob-eiken">現在の英検目安</label>
+                    <select
+                      id="ob-eiken"
+                      class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none ring-emerald-500/30 focus:ring-4"
+                    >
+                      <option value="none" selected>未受験 / わからない</option>
+                      <option value="5">英検5級相当</option>
+                      <option value="4">英検4級相当</option>
+                      <option value="3">英検3級相当</option>
+                      <option value="pre2">英検準2級相当</option>
+                      <option value="2">英検2級以上</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-slate-800" for="ob-goals">目標（自由記述）</label>
+                  <textarea
+                    id="ob-goals"
+                    rows="3"
+                    class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none ring-emerald-500/30 focus:ring-4"
+                    placeholder="例：英検合格 / 教科書の音読が楽になる / 留学準備 など"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-slate-800" for="ob-nickname">お名前（ニックネーム）</label>
+                  <input
+                    id="ob-nickname"
+                    class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none ring-emerald-500/30 focus:ring-4"
+                    placeholder="例：はるか（表示用）"
+                    autocomplete="nickname"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="hero-cta mt-2 inline-flex w-full items-center justify-center rounded-2xl bg-emerald-600 px-6 py-4 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-700"
+                >
+                  スマート20問をはじめる
+                </button>
+              </form>
+            </div>
+
+            <!-- Test -->
+            <div id="lc-test" class="lc-shell hidden is-out">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">スマート20問（オート採点）</h3>
+                  <p class="mt-1 text-sm text-slate-600">
+                    最初のやさしい5問が<span class="font-semibold text-slate-800">満点</span>なら、中級ブロックへスムーズに移行。負担が大きい場合は早期終了し、無理のないスコアへ投影します。
+                  </p>
+                </div>
+                <span
+                  id="lc-skill-badge"
+                  class="inline-flex items-center justify-center rounded-full bg-slate-900 px-4 py-2 text-xs font-black tracking-wide text-white shadow-sm ring-1 ring-slate-700/40"
+                  >VOCAB</span
+                >
+              </div>
+
+              <div class="mt-6">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+                  <span>進捗</span>
+                  <span id="lc-q-counter">1 / 20</span>
+                </div>
+                <div class="progress-shine mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="lc-progress-bar"
+                    class="relative z-[1] h-3 w-[5%] rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 transition-[width] duration-500 ease-out"
+                  ></div>
+                </div>
+              </div>
+
+              <div id="lc-card" class="mt-8 rounded-2xl transition duration-300">
+                <p id="lc-prompt-en" class="text-lg font-bold leading-relaxed text-slate-900 sm:text-xl"></p>
+                <p id="lc-prompt-ja" class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base"></p>
+                <div id="lc-listen-slot"></div>
+                <div id="lc-options" class="mt-6 grid gap-3"></div>
+              </div>
+            </div>
+
+            <!-- Results (inline summary) -->
+            <div id="lc-results" class="lc-shell hidden is-out">
+              <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">診断完了</p>
+                  <h3 id="lc-result-headline" class="font-display mt-2 text-2xl font-semibold leading-snug text-slate-900 sm:text-3xl">
+                    おつかれさまでした。ここからが伸びしろです。
+                  </h3>
+                  <p id="lc-result-sub" class="mt-3 text-sm leading-relaxed text-slate-600">
+                    結果はこの端末に保存され、下の会員ダッシュボードに反映されます。焦らず、毎週の小さな成功を積み上げていきましょう。
+                  </p>
+                  <p id="lc-result-eiken" class="mt-3 hidden text-sm font-medium text-slate-700"></p>
+                  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/90 to-white p-6 shadow-sm ring-1 ring-emerald-100/70">
+                      <div class="text-xs font-bold text-emerald-900">AutoScore（0〜20）</div>
+                      <div id="lc-final-score" class="mt-2 text-4xl font-black text-emerald-900">—</div>
+                      <p class="mt-2 text-[11px] font-medium leading-relaxed text-emerald-900/80">設計書どおりの帯域でPRIMEDレベルへマッピングします。</p>
+                    </div>
+                    <div class="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.04]">
+                      <div class="text-xs font-bold text-slate-700">推定PRIMEDレベル</div>
+                      <div id="lc-final-level" class="mt-2 text-2xl font-black text-slate-900">—</div>
+                      <p class="mt-2 text-[11px] leading-relaxed text-slate-500">スピーキング／ライティングは別途先生レビューで補正できます。</p>
+                    </div>
+                  </div>
+                  <p id="result-early" class="mt-4 hidden rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3 text-sm text-orange-900">
+                    早期終了：最初のブロックで負担が大きそうだったため、無理のないところで終了しました（スコアは安全側に投影しています）。
+                  </p>
+                  <p id="result-skip" class="mt-4 hidden rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+                    ショートカット：最初のブロック満点のため、中級ブロックへ素早く進みました。
+                  </p>
+                  <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      id="btn-retake"
+                      type="button"
+                      class="focus-ring inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50 sm:w-auto"
+                    >
+                      もう一度受ける
+                    </button>
+                    <a
+                      href="#weekly-player"
+                      data-scroll
+                      class="focus-ring inline-flex w-full items-center justify-center rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 sm:w-auto"
+                    >
+                      週次プレイヤーを体験
+                    </a>
+                    <a
+                      href="#pricing"
+                      data-scroll
+                      class="focus-ring inline-flex w-full items-center justify-center rounded-2xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800 sm:w-auto"
+                    >
+                      プランを比較
+                    </a>
+                  </div>
+                </div>
+                <figure class="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft ring-1 ring-slate-900/[0.04]">
+                  <img
+                    id="lc-success-img"
+                    src="assets/dashboard-learning-moment.png"
+                    width="960"
+                    height="720"
+                    alt="リビングで親子が学習画面を見ているイメージ"
+                    class="aspect-[4/3] w-full object-cover object-center sm:aspect-auto sm:h-full sm:min-h-[260px]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
+                    「わが子の自信」は、毎週の小さな成功の積み重ねから。
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Content Player (MVP heart) -->
+      <section id="weekly-player" class="border-y border-slate-100 bg-primed-paper">
+        <div id="dash-preview" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Member preview</p>
+              <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                会員ダッシュボードの中心 — 週次ニュースレター体験
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                実際のログイン画面をイメージしたインタラクティブデモです。レベルチェック後は推定レベル・英検タグ・ポイントがここに反映されます（端末内のみ保存）。
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                id="dash-eiken-pill"
+                class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm"
+                >英検タグ：未設定</span
+              >
+              <span
+                id="dash-level-pill"
+                class="rounded-full bg-emerald-600 px-4 py-2 text-xs font-black text-white shadow-sm ring-1 ring-emerald-500/30"
+                >PRIMED Level —</span
+              >
+              <span
+                class="inline-flex items-center gap-1 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm ring-1 ring-white/10"
+              >
+                連続学習
+                <span id="dash-streak-wrap" class="inline-flex min-w-[1.5rem] justify-center tabular-nums"
+                  ><span id="dash-streak">0</span></span
+                >
+                日
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+            <div class="space-y-6" data-reveal>
+              <figure
+                class="overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-soft ring-1 ring-slate-900/[0.04]"
+              >
+                <img
+                  src="assets/dashboard-learning-moment.png"
+                  width="1200"
+                  height="900"
+                  alt="ソファで親子がラップトップの学習画面を見ているイメージ"
+                  class="aspect-[16/10] w-full object-cover object-center sm:aspect-[21/9]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-3 text-xs text-slate-600">
+                  <span>歓迎：<span id="welcome-name" class="font-semibold text-slate-900">PRIMEDファミリー</span></span>
+                  <span class="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-900">Parent Tip：夕食で新出フレーズを復習</span>
+                </figcaption>
+              </figure>
+
+              <div class="overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-lift ring-1 ring-slate-900/[0.04]">
+                <div class="flex flex-col gap-4 border-b border-slate-100 bg-slate-50/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Weekly PRIMED Story · Issue #17</p>
+                    <p class="mt-1 text-xs text-slate-500">テーマ：Amazing Animal Helpers · 小2〜3イメージ / Eikenタグ付き</p>
+                  </div>
+                  <img
+                    src="assets/weekly-newsletter-preview.png"
+                    width="640"
+                    height="360"
+                    alt="週次ニュースレターの画面イメージ"
+                    class="h-16 w-auto rounded-xl object-cover shadow-sm ring-1 ring-slate-200/80 sm:h-20"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div class="space-y-6 px-5 py-6 sm:px-7">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Listen · デモ音声（ブラウザ標準トラック）</p>
+                    <p class="mt-1 text-sm font-semibold text-slate-900">The Brave Little Penguin（4:12想定）</p>
+                  </div>
+
+                  <audio id="wcp-audio" class="sr-only" preload="metadata" crossorigin="anonymous">
+                    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/beat.mp3" type="audio/mpeg" />
+                  </audio>
+
+                  <div class="rounded-2xl bg-slate-900 p-4 text-white shadow-inner ring-1 ring-slate-900/40 sm:p-5">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                      <div class="relative mx-auto h-[4.5rem] w-[4.5rem] shrink-0 sm:mx-0" aria-hidden="false">
+                        <svg class="absolute inset-0 -rotate-90" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+                          <circle cx="36" cy="36" r="30" fill="none" class="text-white/12" stroke="currentColor" stroke-width="5" />
+                          <circle
+                            id="wcp-ring-fill"
+                            cx="36"
+                            cy="36"
+                            r="30"
+                            fill="none"
+                            stroke="#f59e0b"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            stroke-dasharray="188.5"
+                            stroke-dashoffset="188.5"
+                          />
+                        </svg>
+                        <button
+                          id="wcp-play"
+                          type="button"
+                          class="focus-ring absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg transition hover:scale-105 hover:bg-orange-600"
+                          aria-label="再生または一時停止"
+                        >
+                          <span id="wcp-play-icon" class="text-lg font-black">▶</span>
+                        </button>
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div
+                          id="wcp-wave"
+                          class="flex h-12 items-end gap-0.5 sm:gap-1"
+                          role="img"
+                          aria-label="疑似波形（デモ）"
+                        ></div>
+                        <div
+                          id="wcp-seek"
+                          class="mt-3 h-2 w-full cursor-pointer rounded-full bg-white/15"
+                          role="slider"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          aria-valuenow="0"
+                          aria-label="再生位置"
+                          tabindex="0"
+                        >
+                          <div id="wcp-seek-fill" class="h-2 w-0 rounded-full bg-white transition-[width] duration-100"></div>
+                        </div>
+                        <div class="mt-2 flex items-center justify-between text-[11px] font-semibold text-white/80">
+                          <span id="wcp-time">0:00 / 0:00</span>
+                          <div class="flex items-center gap-2">
+                            <span class="text-white/50">Speed</span>
+                            <button
+                              type="button"
+                              class="wcp-speed focus-ring rounded-lg bg-white/10 px-2 py-1 text-[11px] font-bold hover:bg-white/15"
+                              data-speed="0.5"
+                            >
+                              0.5x
+                            </button>
+                            <button
+                              type="button"
+                              class="wcp-speed focus-ring rounded-lg bg-white px-2 py-1 text-[11px] font-black text-slate-900"
+                              data-speed="1"
+                            >
+                              1x
+                            </button>
+                            <button
+                              type="button"
+                              class="wcp-speed focus-ring rounded-lg bg-white/10 px-2 py-1 text-[11px] font-bold hover:bg-white/15"
+                              data-speed="1.5"
+                            >
+                              1.5x
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="relative overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 ring-1 ring-emerald-100/60">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <p class="text-xs font-black text-emerald-900">Quick Quiz</p>
+                        <p id="wcp-quiz-q" class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                          ペンギンはカメを助けるために何を使いましたか？
+                        </p>
+                      </div>
+                      <span class="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-emerald-900 ring-1 ring-emerald-100">+20 pt</span>
+                    </div>
+                    <div id="wcp-quiz-opts" class="mt-4 grid gap-2 sm:grid-cols-2" role="group" aria-label="クイズの選択肢"></div>
+                    <button
+                      id="wcp-quiz-submit"
+                      type="button"
+                      class="focus-ring hero-cta mt-4 inline-flex w-full items-center justify-center rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700 sm:w-auto sm:min-w-[200px]"
+                    >
+                      答えを確定する
+                    </button>
+                    <p id="wcp-quiz-hint" class="mt-2 text-xs text-slate-600">選択してから「確定」で即フィードバック。正解でストリーク更新（1日1回）。</p>
+                    <p id="wcp-quiz-feedback" class="mt-3 hidden text-sm font-semibold" role="status"></p>
+                    <div
+                      id="wcp-quiz-celebrate"
+                      class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-white/70"
+                      aria-hidden="true"
+                    >
+                      <div class="celebrate-pop rounded-2xl bg-emerald-600 px-6 py-4 text-center text-white shadow-soft">
+                        <p class="text-lg font-black">Great job!</p>
+                        <p class="mt-1 text-xs text-emerald-50">3/3 の気持ちで、次の一歩へ。</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <button
+                      id="btn-open-diary"
+                      type="button"
+                      class="focus-ring inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50/40 sm:w-auto"
+                    >
+                      日記を提出（デモ）
+                    </button>
+                    <p id="diary-gate-note" class="text-xs text-slate-500 sm:max-w-xs sm:text-right">
+                      Plus以上で先生の添削と短い音声返信が解放されます。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="space-y-6" data-reveal>
+              <div class="rounded-[1.75rem] border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-sm font-extrabold text-slate-900">今週の見える化</h3>
+                  <span id="visible-pct-label" class="text-xs font-black text-emerald-800">0%</span>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                  リスニングの再生率とクイズ達成を合成したデモメーターです。本番ではFirebaseの進捗と同期します。
+                </p>
+                <div class="progress-shine mt-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    id="visible-progress-fill"
+                    class="relative z-[1] h-2.5 w-0 rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 transition-[width] duration-700 ease-out"
+                  ></div>
+                </div>
+                <dl class="mt-6 space-y-3 text-sm">
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-600">推定レベル</dt>
+                    <dd id="result-level-badge" class="font-black text-slate-900">未診断</dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-600">AutoScore</dt>
+                    <dd id="result-autoscore" class="font-black text-slate-900">—</dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-600">PRIMED Points</dt>
+                    <dd class="font-black text-emerald-700"><span id="dash-points">0</span> pt</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div id="plan-nudge" class="hidden rounded-[1.75rem] border border-orange-100 bg-orange-50 p-7 shadow-sm ring-1 ring-orange-100/70">
+                <h3 class="text-sm font-extrabold text-orange-950">おすすめプラン</h3>
+                <p id="plan-nudge-copy" class="mt-2 text-sm leading-relaxed text-orange-950"></p>
+                <a
+                  href="#pricing"
+                  data-scroll
+                  class="focus-ring mt-4 inline-flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3 text-xs font-black text-white hover:bg-slate-800"
+                >
+                  料金を見る
+                </a>
+              </div>
+
+              <div class="rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-sm">
+                <h3 class="text-sm font-extrabold text-slate-900">プラン体験（シミュレータ）</h3>
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                  端末に保存してゲートの見え方を切り替えます（`primed_sim_plan_v1`）。
+                </p>
+                <div id="plan-sim" class="mt-4 flex flex-wrap gap-2" role="group" aria-label="プラン切替">
+                  <button type="button" class="plan-chip focus-ring rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-white" data-plan="free">Free</button>
+                  <button type="button" class="plan-chip focus-ring rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-white" data-plan="starter">Starter</button>
+                  <button type="button" class="plan-chip focus-ring rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-white" data-plan="plus">Plus</button>
+                  <button type="button" class="plan-chip focus-ring rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-white" data-plan="live">Live</button>
+                </div>
+              </div>
+
+              <div class="rounded-[1.75rem] border border-slate-900/10 bg-slate-900 p-7 text-white shadow-soft ring-1 ring-white/10">
+                <h3 class="text-sm font-extrabold">Plus / Live で解放されるもの</h3>
+                <ul class="mt-3 space-y-2 text-sm text-white/85">
+                  <li class="flex gap-2"><span class="text-emerald-300">✓</span>日記の添削＋短い音声フィードバック（Plus〜）</li>
+                  <li class="flex gap-2"><span class="text-emerald-300">✓</span>週次グループライブ（Live Club）</li>
+                  <li class="flex gap-2"><span class="text-emerald-300">✓</span>最上位は月2〜4回の個別セッション（Premium）</li>
+                </ul>
+                <a
+                  href="#pricing"
+                  data-scroll
+                  class="focus-ring mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-white px-4 py-3 text-xs font-black text-slate-900 hover:bg-emerald-50"
+                >
+                  アップグレードを見る
+                </a>
+                <p class="mt-3 text-[11px] text-white/55">本番はログイン後の `user.plan` と連動します。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="bg-gradient-to-b from-slate-50/90 via-white to-primed-paper">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Plans</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">料金プラン</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              PRIMED_Project_Plan.md の月額をそのまま掲載しています。税込表記・特商法表記はリリース時に整えます。
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+            <article class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]" data-reveal>
+              <h3 class="text-sm font-extrabold text-slate-900">Free</h3>
+              <p class="mt-2 text-3xl font-black text-slate-900">¥0</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">月額</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">サンプルニュースレター、レベルチェック、広告あり。</p>
+            </article>
+            <article class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]" data-reveal>
+              <h3 class="text-sm font-extrabold text-slate-900">Starter</h3>
+              <p class="mt-2 text-3xl font-black text-slate-900">¥3,480</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">月額</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">週次ニュースレター全量、語彙／クイズ。</p>
+            </article>
+            <article
+              class="prime-card rounded-3xl border border-emerald-200 bg-white p-7 shadow-soft ring-2 ring-emerald-200/80"
+              data-reveal
+            >
+              <p class="text-[11px] font-bold uppercase tracking-wide text-emerald-800">人気</p>
+              <h3 class="mt-1 text-sm font-extrabold text-emerald-900">Plus</h3>
+              <p class="mt-2 text-3xl font-black text-slate-900">¥6,980</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">月額</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">日記添削＆短い音声フィードバック。</p>
+            </article>
+            <article class="prime-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm ring-1 ring-slate-900/[0.03]" data-reveal>
+              <h3 class="text-sm font-extrabold text-slate-900">Live Club</h3>
+              <p class="mt-2 text-3xl font-black text-slate-900">¥9,800</p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">月額</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">Plus相当＋週次グループライブ。</p>
+            </article>
+            <article class="prime-card rounded-3xl border border-slate-900/10 bg-slate-900 p-7 text-white shadow-soft ring-1 ring-white/10" data-reveal>
+              <h3 class="text-sm font-extrabold">Premium</h3>
+              <p class="mt-2 text-3xl font-black">¥19,800</p>
+              <p class="mt-1 text-xs font-semibold text-white/60">月額</p>
+              <p class="mt-3 text-sm leading-relaxed text-white/85">Plus相当＋月2〜4回の個別セッション。</p>
+            </article>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-slate-500" data-reveal>
+            <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">Stripe Billing + Checkout 想定</span>
+            <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">日本向けカード更新</span>
+            <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">カスタマーポータルでプラン管理</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Diary modal -->
+    <div id="modal-diary" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-labelledby="modal-diary-title">
+      <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]" data-close-diary tabindex="-1"></div>
+      <div class="relative z-[91] mx-auto flex min-h-full max-w-lg items-center px-4 py-10">
+        <div class="w-full overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-soft ring-1 ring-slate-900/[0.06]">
+          <div class="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">Diary submit</p>
+              <h2 id="modal-diary-title" class="font-display mt-1 text-xl font-semibold text-slate-900">今週の日記を提出する</h2>
+              <p class="mt-2 text-sm text-slate-600">3〜5文で大丈夫です。保存はこの端末のみのデモですが、本番では先生の添削キューへ送られます。</p>
+            </div>
+            <button
+              type="button"
+              class="focus-ring rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              data-close-diary
+            >
+              閉じる
+            </button>
+          </div>
+          <div class="px-6 py-5">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="text-sm font-semibold text-slate-800" for="diary-title">タイトル（任意）</label>
+                <input
+                  id="diary-title"
+                  type="text"
+                  class="focus-ring mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none ring-emerald-500/25 focus:ring-4"
+                  placeholder="例：Penguin helpers!"
+                  autocomplete="off"
+                />
+              </div>
+              <fieldset>
+                <legend class="text-sm font-semibold text-slate-800">きょうの気分</legend>
+                <div class="mt-2 flex flex-wrap gap-2" id="diary-mood-group">
+                  <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 has-[:checked]:border-emerald-300 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-900">
+                    <input type="radio" name="diary-mood" value="happy" class="sr-only" />
+                    にこにこ
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 has-[:checked]:border-emerald-300 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-900">
+                    <input type="radio" name="diary-mood" value="focus" class="sr-only" />
+                    がんばった
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 has-[:checked]:border-emerald-300 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-900">
+                    <input type="radio" name="diary-mood" value="shy" class="sr-only" />
+                    ちょっぴり不安
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+            <label class="mt-4 block text-sm font-semibold text-slate-800" for="diary-text">本文</label>
+            <textarea
+              id="diary-text"
+              rows="7"
+              class="focus-ring mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50/40 px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none ring-emerald-500/25 focus:ring-4"
+              placeholder="例：Today I learned… / 今日のストーリーで印象に残ったこと…"
+            ></textarea>
+            <p class="mt-2 text-right text-xs font-semibold text-slate-400"><span id="diary-count">0</span> 文字</p>
+            <div class="mt-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-3">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="text-sm font-bold text-slate-900">音声で一言（ティザー）</p>
+                  <p class="mt-1 text-xs text-slate-600">本番はマイク録音＋アップロード。ここではUIのみ先行します。</p>
+                </div>
+                <button
+                  id="voice-teaser-btn"
+                  type="button"
+                  class="focus-ring inline-flex items-center justify-center rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-black text-white hover:bg-slate-800"
+                >
+                  録音を準備中
+                </button>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                class="focus-ring inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 sm:w-auto"
+                data-close-diary
+              >
+                キャンセル
+              </button>
+              <button
+                id="diary-save-btn"
+                type="button"
+                class="focus-ring inline-flex w-full items-center justify-center rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 sm:w-auto"
+              >
+                下書きを保存（ローカル）
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-100 bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:justify-between">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-600 text-lg font-black text-white">P</span>
+            <div>
+              <div class="text-sm font-extrabold">PRIMED Online</div>
+              <div class="text-xs text-slate-500">Structured English · Japan-first</div>
+            </div>
+          </div>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600">
+            Stage 1：静的プロトタイプ（HTML＋Tailwind CDN＋jQuery）。ログイン・クラウド同期は次フェーズで段階導入します。
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-10 text-sm">
+          <div>
+            <div class="text-xs font-black text-slate-900">Product</div>
+            <ul class="mt-3 space-y-2 text-slate-600">
+              <li><a class="hover:text-emerald-700" href="#features" data-scroll>PRIMEDの強み</a></li>
+              <li><a class="hover:text-emerald-700" href="#how" data-scroll>学びの流れ</a></li>
+              <li><a class="hover:text-emerald-700" href="#level-check" data-scroll>レベルチェック</a></li>
+              <li><a class="hover:text-emerald-700" href="#weekly-player" data-scroll>今週の学び</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-xs font-black text-slate-900">Legal（予定）</div>
+            <ul class="mt-3 space-y-2 text-slate-600">
+              <li>プライバシー</li>
+              <li>特定商取引法</li>
+              <li>利用規約</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-100 py-6 text-center text-xs text-slate-500">© <span id="y"></span> PRIMED Online</div>
+      <script>
+        document.getElementById('y').textContent = String(new Date().getFullYear());
+      </script>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

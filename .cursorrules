@@ -1,0 +1,31 @@
+# PRIMED Online — Cursor Agent Rules
+
+## Product & market
+- Premium Japan-focused English edtech (families, schools, Eiken-aware positioning).
+- Tone: warm, trustworthy, professional — never “cheap” marketplace vibes; think structured curriculum + visible progress.
+- Bilingual UI: natural Japanese first where it matters for parents; clear English for international/expat families when appropriate.
+- Respect Japan-fit: parent visibility, Eiken mapping in copy/data, polite CTAs, mobile-first (parents on phones).
+
+## Brand (visual & voice)
+- Primary: emerald `#10b981`. Accent: soft orange `#f59e0b`. Supporting: clean navy (slate-800/900 range).
+- UI: generous whitespace, `rounded-2xl`, soft shadows, restrained motion (subtle transitions, no gimmicky overload).
+- Typography: spacious line-height, readable sizes on small screens, clear hierarchy.
+
+## Technical stack (Stage 1)
+- **No frameworks**: plain HTML, Tailwind via CDN, vanilla JS, jQuery as specified in `PRIMED_Project_Plan.md`.
+- **No build step** for Stage 1: `index.html` must open directly in a browser.
+- Firebase: load SDK via CDN; `js/firebase-config.js` holds placeholders — never commit real secrets; document where keys go.
+- Prefer semantic HTML (`main`, `section`, `nav`, `header`, `footer`, `article`), accessible labels/ARIA on interactive controls.
+- Modular JS in `js/app.js`: separate concerns (storage, level-check engine, UI bindings); comment non-obvious placement-test logic.
+
+## Code quality
+- Match existing naming and patterns in the repo; avoid drive-by refactors unrelated to the task.
+- Keep diffs focused; every change should map to a user-visible or maintainability goal.
+- Use `localStorage` keys prefixed with `primed_` to avoid collisions.
+
+## Level Check (“Brain”) invariants
+- Honor sectional logic: age-filtered question pool, easy-block pivot, score-to-level bands from the plan, confetti + plan nudge when AutoScore > 15.
+- Child-safe UX: early finish on poor easy-block performance to reduce frustration.
+
+## Future stages (do not implement unless asked)
+- Stripe, teacher queue, uploads, live booking — scaffold only if the task explicitly says so.
